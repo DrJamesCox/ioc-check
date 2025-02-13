@@ -48,7 +48,9 @@ def main():
         sys.exit(1)
 
     for indicator in indicators:
-        print(lookup_internetdb(indicator))
+        data = lookup_internetdb(indicator)
+        ports = ", ".join(str(p) for p in data["ports"])
+        print("Checking " + indicator + " ... ports: " + ports)
 
 
 if __name__ == "__main__":
