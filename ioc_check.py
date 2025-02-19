@@ -11,6 +11,8 @@ import sys
 
 import requests
 
+import db
+
 INTERNETDB_URL = "https://internetdb.shodan.io/"
 
 
@@ -47,10 +49,24 @@ def main():
         print("no indicators found in " + path)
         sys.exit(1)
 
+    db.connect("iocs.db")
+    db.create_table()
+
+    results = {}
+
     for indicator in indicators:
         data = lookup_internetdb(indicator)
         ports = ", ".join(str(p) for p in data["ports"])
         print("Checking " + indicator + " ... ports: " + ports)
+
+        results[indicator] = {"indicator": indicator, "ports": ports}
+
+    written = 0
+    for indicator in results:
+        db.insert_record(results[indicator])
+        written = written + 1
+
+    print("Wrote " + str(written) + " records to iocs.db")
 
 
 if __name__ == "__main__":

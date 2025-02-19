@@ -16,3 +16,12 @@ def create_table():
         "CREATE TABLE IF NOT EXISTS iocs (indicator TEXT, ports TEXT)"
     )
     conn.commit()
+
+
+def insert_record(record):
+    cur = conn.cursor()
+    cur.execute(
+        f"INSERT INTO iocs (indicator, ports) "
+        f"VALUES ('{record['indicator']}', '{record['ports']}')"
+    )
+    conn.commit()
