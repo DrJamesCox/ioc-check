@@ -13,7 +13,8 @@ def connect(path):
 def create_table():
     cur = conn.cursor()
     cur.execute(
-        "CREATE TABLE IF NOT EXISTS iocs (indicator TEXT, ports TEXT)"
+        "CREATE TABLE IF NOT EXISTS iocs ("
+        "indicator TEXT, ports TEXT, hostnames TEXT, tags TEXT, vulns TEXT)"
     )
     conn.commit()
 
@@ -21,7 +22,8 @@ def create_table():
 def insert_record(record):
     cur = conn.cursor()
     cur.execute(
-        f"INSERT INTO iocs (indicator, ports) "
-        f"VALUES ('{record['indicator']}', '{record['ports']}')"
+        f"INSERT INTO iocs (indicator, ports, hostnames, tags, vulns) "
+        f"VALUES ('{record['indicator']}', '{record['ports']}', "
+        f"'{record['hostnames']}', '{record['tags']}', '{record['vulns']}')"
     )
     conn.commit()

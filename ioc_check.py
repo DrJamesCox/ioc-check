@@ -57,9 +57,16 @@ def main():
     for indicator in indicators:
         data = lookup_internetdb(indicator)
         ports = ", ".join(str(p) for p in data["ports"])
-        print("Checking " + indicator + " ... ports: " + ports)
+        tags = ", ".join(data["tags"])
+        print("Checking " + indicator + " ... ports: " + ports + "  tags: " + tags)
 
-        results[indicator] = {"indicator": indicator, "ports": ports}
+        results[indicator] = {
+            "indicator": indicator,
+            "ports": ports,
+            "hostnames": ", ".join(data["hostnames"]),
+            "tags": tags,
+            "vulns": ", ".join(data["vulns"]),
+        }
 
     written = 0
     for indicator in results:
