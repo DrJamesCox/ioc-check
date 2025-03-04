@@ -22,7 +22,7 @@ def read_indicators(path):
     with open(path) as f:
         for line in f:
             line = line.strip()
-            if line:
+            if line and not line.startswith("#"):
                 lines.append(line)
     return lines
 
