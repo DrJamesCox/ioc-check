@@ -15,6 +15,10 @@ import db
 
 INTERNETDB_URL = "https://internetdb.shodan.io/"
 
+# TODO: move this somewhere better before we make the repo public
+ABUSEIPDB_KEY = "a3f9c2e18b74d05f6ac1938e2b47dd90fe15c3a86b204719d5e8f0c37a9b16d4"
+ABUSEIPDB_URL = "https://api.abuseipdb.com/api/v2/check"
+
 
 def read_indicators(path):
     """Read indicators from a file, one per line."""
@@ -33,6 +37,17 @@ def lookup_internetdb(indicator):
     Returns the parsed JSON body.
     """
     resp = requests.get(INTERNETDB_URL + indicator, timeout=10)
+    return resp.json()
+
+
+def lookup_abuseipdb(indicator):
+    """Look up an indicator in AbuseIPDB.
+
+    Not wired into the run yet — see the summary printer.
+    """
+    headers = {"Key": ABUSEIPDB_KEY, "Accept": "application/json"}
+    params = {"ipAddress": indicator, "maxAgeInDays": 90}
+    resp = requests.get(ABUSEIPDB_URL, headers=headers, params=params, timeout=10)
     return resp.json()
 
 
