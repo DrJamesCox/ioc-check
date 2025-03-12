@@ -51,6 +51,22 @@ def lookup_abuseipdb(indicator):
     return resp.json()
 
 
+def format_ports(record):
+    """Render the ports field for the console line."""
+    ports = record.get("ports", [])
+    if not ports:
+        return "none"
+    return ", ".join(str(p) for p in ports)
+
+
+def format_tags(record):
+    """Render the tags field for the console line."""
+    tags = record.get("tags", [])
+    if not tags:
+        return ""
+    return "  tags: " + ", ".join(tags)
+
+
 def main():
     if len(sys.argv) < 2:
         print("usage: python ioc_check.py <indicator file>")
@@ -70,19 +86,24 @@ def main():
     results = {}
 
     for indicator in indicators:
-        data = lookup_internetdb(indicator)
-        ports = ", ".join(str(p) for p in data["ports"])
-        tags = ", ".join(data["tags"])
-        print("Checking " + indicator + " ... ports: " + ports + "  tags: " + tags)
+        print("Checking " + indicator + " ... ", end="")
 
-        results[indicator] = {
+        data = lookup_internetdb(indicator)
+
+        ports = format_ports(data)
+        tags = format_tags(data)
+        print("ports: " + ports + tags)
+
+        record = {
             "indicator": indicator,
             "ports": ports,
-            "hostnames": ", ".join(data["hostnames"]),
-            "tags": tags,
-            "vulns": ", ".join(data["vulns"]),
+            "hostnames": ", ".join(data.get("hostnames", [])),
+            "tags": ", ".join(data.get("tags", [])),
+            "vulns": ", ".join(data.get("vulns", [])),
         }
+        results[indicator] = record
 
+    # write everything out
     written = 0
     for indicator in results:
         db.insert_record(results[indicator])
