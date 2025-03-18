@@ -111,6 +111,13 @@ def main():
 
     print("Wrote " + str(written) + " records to iocs.db")
 
+    # summary of what's already in the table for these indicators
+    print("")
+    print("--- summary ---")
+    for indicator in results:
+        rows = db.find_by_indicator(indicator)
+        print(indicator + ": " + str(len(rows)) + " record(s) on file")
+
 
 if __name__ == "__main__":
     main()

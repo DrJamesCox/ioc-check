@@ -27,3 +27,9 @@ def insert_record(record):
         f"'{record['hostnames']}', '{record['tags']}', '{record['vulns']}')"
     )
     conn.commit()
+
+
+def find_by_indicator(indicator):
+    cur = conn.cursor()
+    cur.execute(f"SELECT * FROM iocs WHERE indicator = '{indicator}'")
+    return cur.fetchall()
