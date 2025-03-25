@@ -84,11 +84,18 @@ def main():
     db.create_table()
 
     results = {}
+    errors = 0
 
     for indicator in indicators:
         print("Checking " + indicator + " ... ", end="")
 
         data = lookup_internetdb(indicator)
+
+        if "detail" in data:
+            # InternetDB says it has nothing for this one
+            print("no data")
+            errors = errors + 1
+            continue
 
         ports = format_ports(data)
         tags = format_tags(data)
@@ -110,6 +117,9 @@ def main():
         written = written + 1
 
     print("Wrote " + str(written) + " records to iocs.db")
+
+    if errors:
+        print(str(errors) + " indicators returned no data")
 
     # summary of what's already in the table for these indicators
     print("")
