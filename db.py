@@ -33,3 +33,9 @@ def find_by_indicator(indicator):
     cur = conn.cursor()
     cur.execute(f"SELECT * FROM iocs WHERE indicator = '{indicator}'")
     return cur.fetchall()
+
+
+def count_records():
+    cur = conn.cursor()
+    cur.execute("SELECT COUNT(*) FROM iocs")
+    return cur.fetchone()[0]
